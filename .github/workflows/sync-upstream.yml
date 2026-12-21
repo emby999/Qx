@@ -36,3 +36,14 @@ jobs:
       - name: Push synced main
         run: |
           git push origin main
+
+      - name: Sync panel and blog (per part)
+        env:
+          QX_SYNC_TOKEN: ${{ secrets.QX_SYNC_TOKEN }}
+        run: |
+          for part in 0 1 2 3 4 5; do
+            echo "part $part"
+            curl -sf -X POST -H "x-sync-token: $QX_SYNC_TOKEN" \
+              "https://gh-trigger.x77.kdns.fr/api/qx-sync?part=$part&parts=6"
+            echo
+          done
